@@ -7,6 +7,7 @@ const MIME_TYPES = {
   '.html': 'text/html',
   '.css': 'text/css',
   '.js': 'text/javascript',
+  '.json': 'application/json',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.gif': 'image/gif',
@@ -29,6 +30,18 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/' || urlPath === '') {
     filePath = path.join(__dirname, 'xcorp-merged.html');
   }
+
+  // If path ends with / or is a directory, try index.html
+  if (urlPath.endsWith('/') && urlPath !== '/') {
+    filePath = path.join(filePath, 'index.html');
+  }
+
+  // Check if the path is a directory, serve index.html
+  try {
+    if (fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+    }
+  } catch (e) { /* file might not exist yet, continue */ }
 
   const extname = path.extname(filePath);
   const contentType = MIME_TYPES[extname] || 'application/octet-stream';
