@@ -1,0 +1,326 @@
+<div class="pricing-section">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div class="eyebrow">Pricing & Plans</div>
+      <h1>Simple pricing for teams of all sizes.</h1>
+      <p>Start free. Scale as you grow. No hidden fees. Pause or cancel anytime.</p>
+    </div>
+
+    <!-- BILLING CYCLE TOGGLE -->
+    <div class="pricing-toggle-row">
+      <button class="pricing-toggle-btn" [class.active]="pricingCycle === 'monthly'" (click)="setPricingCycle('monthly')">Monthly</button>
+      <button class="pricing-toggle-btn" [class.active]="pricingCycle === 'sixmonths'" (click)="setPricingCycle('sixmonths')">
+        6 Months <span class="pricing-toggle-badge">Save 15%</span>
+      </button>
+      <button class="pricing-toggle-btn" [class.active]="pricingCycle === 'yearly'" (click)="setPricingCycle('yearly')">
+        Yearly <span class="pricing-toggle-badge">Save 25%</span>
+      </button>
+    </div>
+
+    <!-- PRICING CARDS -->
+    <div class="pricing-grid" id="pricingGrid">
+      <!-- Free tier -->
+      <div class="pricing-card" [class.featured]="false">
+        <div class="pricing-name">Free</div>
+        <p class="pricing-desc">Perfect for exploring. Zero commitment.</p>
+        <div class="pricing-price">
+          <span class="pricing-currency">$</span>
+          <span class="pricing-amount animate">{{ pricingData['free'][pricingCycle] }}</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <div style="height: 20px; margin-bottom: 20px;"></div>
+        <button class="pricing-cta-secondary" (click)="openFreeTrial()">Get started free</button>
+        <div class="pricing-feature-intro">What's included</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> <span>Up to 5 team members</span></li>
+          <li><span class="check">✓</span> <span>Basic OKR tracking</span></li>
+          <li><span class="check">✓</span> <span>Leave & attendance management</span></li>
+          <li><span class="cross">—</span> <span>Project management</span></li>
+          <li><span class="cross">—</span> <span>Automation workflows</span></li>
+          <li><span class="cross">—</span> <span>Advanced analytics</span></li>
+        </ul>
+      </div>
+
+      <!-- Basic Ops (FEATURED) -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">RECOMMENDED</div>
+        <div class="pricing-name">Basic Ops</div>
+        <p class="pricing-desc">Best for growing teams managing ops.</p>
+        <div class="pricing-price">
+          <span class="pricing-currency">$</span>
+          <span class="pricing-amount animate">{{ pricingData['basic'][pricingCycle] }}</span>
+          <span class="pricing-period">
+            <span *ngIf="pricingCycle === 'monthly'">/month</span>
+            <span *ngIf="pricingCycle === 'sixmonths'">/month (6 months)</span>
+            <span *ngIf="pricingCycle === 'yearly'">/month (yearly)</span>
+          </span>
+        </div>
+        <div class="pricing-discount" *ngIf="pricingCycle !== 'monthly'">
+          Save $15/month
+        </div>
+        <button class="pricing-cta" (click)="openFreeTrial()">Start free trial →</button>
+        <div class="pricing-feature-intro">Everything in Free, plus:</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> <span>Unlimited team members</span></li>
+          <li><span class="check">✓</span> <span>Full project management</span></li>
+          <li><span class="check">✓</span> <span>Kanban, List, Gantt views</span></li>
+          <li><span class="check">✓</span> <span>Basic automation (5 workflows)</span></li>
+          <li><span class="check">✓</span> <span>Slack & GitHub integration</span></li>
+          <li><span class="cross">—</span> <span>Advanced analytics</span></li>
+        </ul>
+      </div>
+
+      <!-- Advance Ops -->
+      <div class="pricing-card">
+        <div class="pricing-name">Advance Ops</div>
+        <p class="pricing-desc">For enterprises needing advanced features.</p>
+        <div class="pricing-price">
+          <span class="pricing-currency">$</span>
+          <span class="pricing-amount animate">{{ pricingData['advance'][pricingCycle] }}</span>
+          <span class="pricing-period">
+            <span *ngIf="pricingCycle === 'monthly'">/month</span>
+            <span *ngIf="pricingCycle === 'sixmonths'">/month (6 months)</span>
+            <span *ngIf="pricingCycle === 'yearly'">/month (yearly)</span>
+          </span>
+        </div>
+        <div class="pricing-discount" *ngIf="pricingCycle !== 'monthly'">
+          Save $75/month
+        </div>
+        <button class="pricing-cta" (click)="openFreeTrial()">Start free trial →</button>
+        <div class="pricing-feature-intro">Everything in Basic Ops, plus:</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> <span>Advanced analytics & reports</span></li>
+          <li><span class="check">✓</span> <span>Unlimited automation workflows</span></li>
+          <li><span class="check">✓</span> <span>API access & webhooks</span></li>
+          <li><span class="check">✓</span> <span>Custom integrations</span></li>
+          <li><span class="check">✓</span> <span>Priority support (4-hour SLA)</span></li>
+          <li><span class="check">✓</span> <span>Advanced security & compliance</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CUSTOM LICENSING -->
+    <div class="pricing-contact">
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-size:28px; flex-shrink:0;">🏢</div>
+        <div style="text-align:left; flex:1;">
+          <span class="pill-badge">Enterprise</span>
+          <h3>Need a custom plan?</h3>
+          <p>Enterprise customers with unique requirements can work with our team to design a licensing package that fits your organization perfectly.</p>
+          <button class="btn btn-primary" (click)="openContactSales()" style="font-size:13px; padding: 10px 20px;">Contact sales →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES COMPARISON -->
+<div style="background:var(--bg-primary); padding:48px 0; border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="pricing-comparison">
+      <h3>Feature comparison</h3>
+      <div style="overflow-x: auto;">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="width:30%;">Features</th>
+              <th class="comparison-tier-header" style="width:23%;">Free</th>
+              <th class="comparison-tier-header" style="width:23%;">Basic Ops</th>
+              <th class="comparison-tier-header" style="width:24%;">Advance Ops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Goals & Performance -->
+            <tr style="background:var(--bg-tertiary);">
+              <td colspan="4" style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); padding: 8px 12px;">
+                Goals & Performance
+              </td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">OKR/KPI tracking</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Cascading OKRs (company → team → individual)</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Real-time progress tracking</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <!-- Project Management -->
+            <tr style="background:var(--bg-tertiary);">
+              <td colspan="4" style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); padding: 8px 12px;">
+                Project Management
+              </td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Task & project tracking</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Multiple views (Kanban, List, Gantt)</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Dependencies & blocker detection</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Workload management</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <!-- HR & People Ops -->
+            <tr style="background:var(--bg-tertiary);">
+              <td colspan="4" style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); padding: 8px 12px;">
+                HR & People Ops
+              </td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Leave & approval management</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Timesheet & attendance</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">GPS check-in</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Payroll export ready</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <!-- Automation -->
+            <tr style="background:var(--bg-tertiary);">
+              <td colspan="4" style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); padding: 8px 12px;">
+                Automation & Integrations
+              </td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Workflow automation</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓ (5)</td>
+              <td class="comparison-check">✓ (unlimited)</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Slack integration</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">GitHub integration</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">API access & webhooks</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Custom integrations</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <!-- Support & Analytics -->
+            <tr style="background:var(--bg-tertiary);">
+              <td colspan="4" style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); padding: 8px 12px;">
+                Support & Analytics
+              </td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Community support</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Email support (24h response)</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Priority support (4-hour SLA)</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Basic analytics</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+            <tr>
+              <td class="comparison-feature">Advanced analytics & reports</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-cross">—</td>
+              <td class="comparison-check">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<div style="background:var(--bg-primary); padding:56px 0; border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="pricing-faq">
+      <h2 style="font-size:32px; margin-bottom:8px;">Frequently asked questions</h2>
+      <p style="color:var(--text-secondary); margin-bottom:32px;">Everything you need to know about our pricing and plans.</p>
+      
+      <div class="faq-grid">
+        <div class="faq-item" *ngFor="let item of faqContent" [class.open]="item.open" (click)="toggleFaq(item)">
+          <div class="faq-question">
+            <span>{{ item.q }}</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">{{ item.a }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta-section">
+  <div class="wrap">
+    <h3>Ready to get started?</h3>
+    <p>30-day free trial · No credit card required</p>
+    <div class="cta-row" style="justify-content: center; margin-top: 24px;">
+      <button class="btn btn-primary" (click)="openFreeTrial()">Start free trial</button>
+      <button class="btn btn-secondary" (click)="openScheduleDemo()">Schedule a demo</button>
+    </div>
+  </div>
+</div>
