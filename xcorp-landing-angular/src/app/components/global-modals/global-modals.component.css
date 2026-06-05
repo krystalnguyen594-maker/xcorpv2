@@ -85,6 +85,7 @@
   font-weight: 700;
   margin-bottom: 6px;
   letter-spacing: -0.01em;
+  color: white;
 }
 
 .modal-desc {
@@ -137,14 +138,16 @@
 }
 
 .section-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #2563EB;
-  margin: 0 0 4px 0;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #2563EB !important;
+  margin: 0 0 4px 0 !important;
   border-bottom: 2px solid rgba(37, 99, 235, 0.1);
   padding-bottom: 6px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em !important;
+  line-height: 1.4 !important;
+  font-family: 'Inter', sans-serif !important;
 }
 
 .form-row {
@@ -296,4 +299,276 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
+}
+
+/* Select inputs styling */
+.modal-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #FAFAFA;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M1.41%200.589996L6%205.17L10.59%200.589996L12%202L6%208L0%202L1.41%200.589996Z%22%20fill%3D%22%2364748B%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.modal-form select:hover {
+  border-color: var(--border-strong);
+  background-color: white;
+}
+
+.modal-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: white;
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* Step Selection Bar */
+.step-selection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
+.step-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  color: var(--text-muted);
+}
+
+.step-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.step-tab.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.step-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  background: #E2E8F0;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.step-tab.active .step-badge {
+  background: var(--accent);
+  color: white;
+}
+
+.step-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: #E2E8F0;
+  margin: 0 16px;
+  position: relative;
+  transition: background-color 0.25s ease;
+}
+
+.step-line.active {
+  background-color: var(--accent);
+}
+
+/* Step Button Group */
+.step-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.step-btn-group .premium-submit-btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+.btn-step-back {
+  background: white;
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-step-back:hover {
+  background: #F8FAFC;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-step-back:active {
+  transform: translateY(1px);
+}
+
+/* Quote Summary Card inside Modal */
+.quote-summary-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.summary-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.summary-plan-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1E3A8A;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-user-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary-module-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.summary-module-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid #E2E8F0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.summary-module-tag .tag-check {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.summary-no-modules {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Inline price details styling under modules selected list */
+.summary-detail-item.price-details {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.summary-price-display {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price-value-large {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.price-value-large strong {
+  font-size: 24px;
+  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.price-total-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.price-total-sub strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }

@@ -1,12 +1,21 @@
 import { Injectable, signal } from '@angular/core';
 
+export interface QuoteDetails {
+  tier: string;
+  users: number;
+  modules: string[];
+  pricePerUser: number;
+  priceTotal: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class ModalService {
-  activeModal = signal<'freetrial' | 'demo' | 'sales' | null>(null);
+  activeModal = signal<'freetrial' | 'demo' | 'sales' | 'quote' | null>(null);
+  quoteData = signal<QuoteDetails | null>(null);
 
-  openModal(type: 'freetrial' | 'demo' | 'sales'): void {
+  openModal(type: 'freetrial' | 'demo' | 'sales' | 'quote'): void {
     this.activeModal.set(type);
   }
 

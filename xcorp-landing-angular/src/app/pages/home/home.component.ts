@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { NgClass, NgIf } from '@angular/common';
+import { Router } from '@angular/router';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgClass, NgIf, RouterLink],
+  imports: [],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

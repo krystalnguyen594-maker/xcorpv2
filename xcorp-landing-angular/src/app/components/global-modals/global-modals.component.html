@@ -1,5 +1,5 @@
 <div class="modal-overlay" [class.active]="modalService.activeModal() !== null" (click)="close()">
-  <div class="modal-content" [style.max-width]="modalService.activeModal() === 'freetrial' ? '680px' : '520px'" (click)="$event.stopPropagation()">
+  <div class="modal-content" [style.max-width]="modalService.activeModal() === 'freetrial' ? '560px' : '520px'" (click)="$event.stopPropagation()">
     
     <!-- Success Feedback Overlay -->
     <div *ngIf="showSuccess" class="modal-success-screen">
@@ -27,9 +27,23 @@
       </div>
       <button class="modal-close" (click)="close()">✕</button>
       <div class="modal-body">
+        
+        <!-- Step Selection Bar -->
+        <div class="step-selection-bar">
+          <button type="button" class="step-tab" [class.active]="currentStep === 1" (click)="setStep(1)">
+            <span class="step-badge">1</span>
+            <span class="step-text">Company Profile</span>
+          </button>
+          <div class="step-line" [class.active]="currentStep === 2"></div>
+          <button type="button" class="step-tab" [class.active]="currentStep === 2" (click)="setStep(2)" [disabled]="!isCompanyStepValid()">
+            <span class="step-badge">2</span>
+            <span class="step-text">User Account</span>
+          </button>
+        </div>
+
         <form class="modal-form" (submit)="handleFreeTrialSubmit($event)">
-          <!-- SECTION 1: Fill company data -->
-          <div class="form-section">
+          <!-- STEP 1: Fill company data -->
+          <div class="form-section" *ngIf="currentStep === 1">
             <h3 class="section-title">Fill company data</h3>
             
             <div class="form-row">
@@ -92,10 +106,19 @@
                 </select>
               </div>
             </div>
+
+            <!-- Continue CTA Button -->
+            <button type="button" class="premium-submit-btn" [disabled]="!isCompanyStepValid()" (click)="nextStep()">
+              <span>Continue to Account Info</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
           </div>
 
-          <!-- SECTION 2: Your user account -->
-          <div class="form-section" style="margin-top: 16px;">
+          <!-- STEP 2: Your user account -->
+          <div class="form-section" *ngIf="currentStep === 2">
             <h3 class="section-title">Your user account</h3>
             
             <div class="form-row">
@@ -119,17 +142,23 @@
                 <input type="password" placeholder="Enter password" required [(ngModel)]="freeTrialData.password" name="password" />
               </div>
             </div>
-          </div>
 
-          <!-- Submit Button -->
-          <button type="submit" class="premium-submit-btn">
-            <span>Start 30-day free trial</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-          <p class="modal-privacy-note">By signing up, you agree to our Terms of Service and Privacy Policy.</p>
+            <!-- Back and Submit button group -->
+            <div class="step-btn-group">
+              <button type="button" class="btn-step-back" (click)="prevStep()">
+                ← Back
+              </button>
+              <button type="submit" class="premium-submit-btn">
+                <span>Start 30-day free trial</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <p class="modal-privacy-note">By signing up, you agree to our Terms of Service and Privacy Policy.</p>
+          </div>
         </form>
       </div>
     </ng-container>
@@ -206,6 +235,77 @@
           </div>
           <button type="submit" class="modal-submit-btn">Send message</button>
           <p class="modal-privacy-note">We take your privacy seriously. No spam, ever.</p>
+        </form>
+      </div>
+    </ng-container>
+
+    <!-- Request Quote Modal -->
+    <ng-container *ngIf="!showSuccess && modalService.activeModal() === 'quote'">
+      <div class="modal-header">
+        <h3 class="modal-title">Request custom quote</h3>
+        <p class="modal-desc">Review your selected plan modules and submit a request to our sales team.</p>
+      </div>
+      <button class="modal-close" (click)="close()">✕</button>
+      <div class="modal-body">
+        
+        <!-- Summary of selections -->
+        <div class="quote-summary-card" *ngIf="modalService.quoteData() as data">
+          <div class="summary-title-row">
+            <span class="summary-plan-label">Plan Configuration</span>
+            <span class="summary-user-count">{{ data.users }} users</span>
+          </div>
+
+          <div class="summary-details">
+            <div class="summary-detail-item">
+              <span class="detail-label">Base Tier:</span>
+              <span class="detail-value">{{ data.tier | uppercase }} Plan</span>
+            </div>
+            
+            <div class="summary-detail-item">
+              <span class="detail-label">Modules Selected ({{ data.modules.length }}):</span>
+              <div class="summary-module-tags" *ngIf="data.modules.length > 0">
+                <span class="summary-module-tag" *ngFor="let mod of data.modules">
+                  <span class="tag-check">✓</span> {{ mod }}
+                </span>
+              </div>
+              <span class="summary-no-modules" *ngIf="data.modules.length === 0">Base features only</span>
+            </div>
+
+            <div class="summary-detail-item price-details">
+              <span class="detail-label">Estimated Price:</span>
+              <div class="summary-price-display">
+                <span class="price-value-large">$<strong>{{ data.pricePerUser }}</strong>/user/mo</span>
+                <span class="price-total-sub">(Total <strong>${{ data.priceTotal }}</strong>/mo)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submission Form -->
+        <form class="modal-form" (submit)="handleQuoteSubmit($event)">
+          <div class="form-group">
+            <label>Your Name <span class="required-star">*</span></label>
+            <input type="text" placeholder="Enter your full name" required [(ngModel)]="quoteFormData.name" name="name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Work Email <span class="required-star">*</span></label>
+              <input type="email" placeholder="you@company.com" required [(ngModel)]="quoteFormData.email" name="email" />
+            </div>
+            <div class="form-group">
+              <label>Company Name <span class="required-star">*</span></label>
+              <input type="text" placeholder="Enter company name" required [(ngModel)]="quoteFormData.company" name="company" />
+            </div>
+          </div>
+
+          <button type="submit" class="premium-submit-btn">
+            <span>Submit Quote Request</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-arrow">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <p class="modal-privacy-note">We will review your configuration and contact you within 1 business day.</p>
         </form>
       </div>
     </ng-container>

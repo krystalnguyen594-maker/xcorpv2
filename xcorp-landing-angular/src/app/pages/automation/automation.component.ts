@@ -36,20 +36,20 @@ export class AutomationComponent {
   activeRole: 'ceo' | 'lead' | 'hr' = 'ceo';
   roleContent = {
     ceo: [
-      'Processes are standardized — no longer dependent on one person knowing the steps',
-      'Automated weekly reports land in your inbox without anyone compiling them',
-      'Visibility into which workflows are running and where things get stuck',
+      { title: 'Standardized', desc: 'Processes are standardized — no longer dependent on one person knowing the steps', icon: 'sparkle', color: 'purple' },
+      { title: 'Automation', desc: 'Automated weekly reports land in your inbox without anyone compiling them', icon: 'network', color: 'green' },
+      { title: 'Visibility', desc: 'Visibility into which workflows are running and where things get stuck', icon: 'search', color: 'orange' }
     ],
     lead: [
-      'Milestone alerts fire automatically — no manual nudging the team',
-      'Custom sprint workflows built without touching code',
-      'Slack notifications go to the right person at the right stage',
+      { title: 'Milestone Alerts', desc: 'Milestone alerts fire automatically — no manual nudging the team', icon: 'sparkle', color: 'purple' },
+      { title: 'Custom Workflows', desc: 'Custom sprint workflows built without touching code', icon: 'network', color: 'green' },
+      { title: 'Slack Sync', desc: 'Slack notifications go to the right person at the right stage', icon: 'search', color: 'orange' }
     ],
     hr: [
-      'Leave approvals run automatically — no more inbox approval chains',
-      'Onboarding checklists trigger on day one without manual setup',
-      'Policy-based rules mean nothing slips through the cracks',
-    ],
+      { title: 'Leave Approvals', desc: 'Leave approvals run automatically — no more inbox approval chains', icon: 'sparkle', color: 'purple' },
+      { title: 'Onboarding', desc: 'Onboarding checklists trigger on day one without manual setup', icon: 'network', color: 'green' },
+      { title: 'Policy Rules', desc: 'Policy-based rules mean nothing slips through the cracks', icon: 'search', color: 'orange' }
+    ]
   };
 
   // Palette blocks

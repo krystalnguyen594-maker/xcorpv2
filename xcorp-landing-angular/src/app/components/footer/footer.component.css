@@ -27,6 +27,11 @@
   margin-bottom: 20px;
 }
 
+.footer-logo .brand-text {
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
 .brand-mark {
   width: 28px;
   height: 28px;
@@ -72,6 +77,16 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 8px;
+}
+
+.footer-sub-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 12px;
+  margin-bottom: 4px;
 }
 
 .footer-link-group a {

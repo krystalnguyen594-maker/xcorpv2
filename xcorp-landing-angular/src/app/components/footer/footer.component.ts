@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-footer',
@@ -8,4 +9,16 @@ import { RouterLink } from '@angular/router';
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })
-export class FooterComponent {}
+export class FooterComponent {
+  constructor(private modalService: ModalService) {}
+
+  openFreeTrial(event: Event): void {
+    event.preventDefault();
+    this.modalService.openModal('freetrial');
+  }
+
+  openDemo(event: Event): void {
+    event.preventDefault();
+    this.modalService.openModal('demo');
+  }
+}

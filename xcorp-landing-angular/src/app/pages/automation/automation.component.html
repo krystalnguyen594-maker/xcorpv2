@@ -64,7 +64,7 @@
   <!-- FEATURES -->
   <div class="feat-section">
     <div class="wrap">
-      <div class="feat-eyebrow">What you get</div>
+      <div class="feat-eyebrow">WHAT YOU GET</div>
 
       <div class="strip">
         <div class="strip-text">
@@ -268,21 +268,37 @@
       <div class="role-head">
         <span class="strip-pill">Built for your role</span>
         <h2>One engine, three jobs done quietly.</h2>
+        <p class="role-subhead">Different roles, same problem: too many tools, too little visibility. Here's what changes.</p>
       </div>
       <div class="role-tabs-row">
         <button class="role-tab" [class.active]="activeRole === 'ceo'" (click)="activeRole = 'ceo'">CEO</button>
         <button class="role-tab" [class.active]="activeRole === 'lead'" (click)="activeRole = 'lead'">Team lead</button>
         <button class="role-tab" [class.active]="activeRole === 'hr'" (click)="activeRole = 'hr'">HR / Ops</button>
       </div>
-      <div class="role-panel">
-        <ul>
-          <li *ngFor="let item of roleContent[activeRole]">
-            <svg class="check" viewBox="0 0 20 20" fill="none">
-              <path d="M4 10.5L8 14.5L16 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="role-cards-grid">
+        <div *ngFor="let card of roleContent[activeRole]" class="role-card">
+          <div class="role-icon-box" [ngClass]="card.color">
+            <!-- Sparkle Icon -->
+            <svg *ngIf="card.icon === 'sparkle'" class="role-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/>
             </svg>
-            <span>{{ item }}</span>
-          </li>
-        </ul>
+            <!-- Network Icon -->
+            <svg *ngIf="card.icon === 'network'" class="role-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="16" width="6" height="6" rx="1"/>
+              <rect x="2" y="16" width="6" height="6" rx="1"/>
+              <rect x="9" y="2" width="6" height="6" rx="1"/>
+              <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+              <path d="M12 12V8"/>
+            </svg>
+            <!-- Search Icon -->
+            <svg *ngIf="card.icon === 'search'" class="role-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.desc }}</p>
+        </div>
       </div>
     </div>
   </div>

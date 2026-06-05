@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { NgIf, NgClass } from '@angular/common';
+import { NgIf, NgClass, NgFor, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-global-modals',
   standalone: true,
-  imports: [NgIf, NgClass, FormsModule],
+  imports: [NgIf, NgClass, NgFor, UpperCasePipe, FormsModule],
   templateUrl: './global-modals.component.html',
   styleUrl: './global-modals.component.css'
 })
@@ -40,16 +40,48 @@ export class GlobalModalsComponent {
     company: ''
   };
 
+  quoteFormData = {
+    name: '',
+    email: '',
+    company: ''
+  };
+
   // State for success feedback
   showSuccess = false;
   successTitle = '';
   successDesc = '';
+
+  // Multi-step form state
+  currentStep = 1;
 
   constructor(public modalService: ModalService) {}
 
   close(): void {
     this.modalService.closeModal();
     this.showSuccess = false;
+    this.currentStep = 1; // Reset step on close
+  }
+
+  nextStep(): void {
+    if (this.currentStep < 2 && this.isCompanyStepValid()) {
+      this.currentStep++;
+    }
+  }
+
+  prevStep(): void {
+    if (this.currentStep > 1) {
+      this.currentStep--;
+    }
+  }
+
+  setStep(step: number): void {
+    if (step === 1 || (step === 2 && this.isCompanyStepValid())) {
+      this.currentStep = step;
+    }
+  }
+
+  isCompanyStepValid(): boolean {
+    return !!this.freeTrialData.orgName && !!this.freeTrialData.companyDomain;
   }
 
   handleFreeTrialSubmit(event: Event): void {
@@ -84,5 +116,19 @@ export class GlobalModalsComponent {
     setTimeout(() => {
       this.close();
     }, 4000);
+  }
+
+  handleQuoteSubmit(event: Event): void {
+    event.preventDefault();
+    this.successTitle = 'Quote Request Received!';
+    this.successDesc = `Thank you, ${this.quoteFormData.name}. We've received your custom configuration request. Our sales team will review it and contact you at ${this.quoteFormData.email} within 1 business day.`;
+    this.showSuccess = true;
+
+    // Reset Form
+    this.quoteFormData = { name: '', email: '', company: '' };
+
+    setTimeout(() => {
+      this.close();
+    }, 4500);
   }
 }
